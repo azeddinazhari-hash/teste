@@ -164,49 +164,25 @@ export default function Navbar() {
             </a>
           </div>
 
-          {/* Mobile Menu Controls */}
+          {/* Mobile Menu Controls - Clean & Simple */}
           <div className="flex items-center gap-2 lg:hidden">
-            
+
             {/* Mobile Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="p-1.5 rounded-lg bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-white/10 text-slate-700 dark:text-slate-200"
+              className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 transition-all"
               aria-label="Toggle Dark/Light Mode"
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4 text-brand-gold" /> : <Moon className="w-4 h-4 text-slate-600" />}
+              {theme === 'dark' ? <Sun className="w-5 h-5 text-brand-gold" /> : <Moon className="w-5 h-5 text-slate-600" />}
             </button>
 
-            {/* Mobile Language Switcher */}
-            <div className="flex items-center gap-1 bg-slate-200 dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-lg p-1">
-              {languages.map((l) => (
-                <button
-                  key={l.code}
-                  onClick={() => setLang(l.code)}
-                  className={`px-2 py-1 rounded text-[11px] font-bold transition-all ${
-                    lang === l.code
-                      ? 'bg-brand-gold text-black'
-                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white'
-                  }`}
-                >
-                  {l.code.toUpperCase()}
-                </button>
-              ))}
-            </div>
-
-            <a
-              href={`tel:${COMPANY_INFO.phoneRaw}`}
-              className="p-2 rounded-lg bg-amber-500/10 text-brand-gold border border-brand-gold/30 hover:bg-brand-gold hover:text-black transition-all"
-              aria-label="Appeler maintenant"
-            >
-              <Phone className="w-4 h-4" />
-            </a>
-
+            {/* Hamburger Menu */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-white/5 focus:outline-none"
+              className="p-2 rounded-xl bg-brand-gold text-black hover:bg-amber-400 transition-all focus:outline-none"
               aria-label="Toggle Navigation Menu"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6 text-brand-gold" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
 
@@ -215,30 +191,55 @@ export default function Navbar() {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[65px] bg-slate-50 dark:bg-brand-dark/95 backdrop-blur-xl border-b border-brand-gold/20 shadow-2xl transition-all duration-300 animate-fadeIn">
-          <div className="px-5 py-6 space-y-4 max-w-md mx-auto">
+        <div className="lg:hidden fixed inset-x-0 top-[65px] bg-white dark:bg-brand-dark/98 backdrop-blur-xl border-b border-brand-gold/20 shadow-2xl z-40">
+          <div className="px-5 py-6 space-y-1 max-w-md mx-auto">
+            
+            {/* Nav Links */}
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block text-lg font-medium text-slate-700 dark:text-slate-200 hover:text-brand-gold py-2 border-b border-slate-100 dark:border-white/5 transition-colors"
+                className="flex items-center gap-3 text-base font-semibold text-slate-700 dark:text-slate-200 hover:text-brand-gold py-3 border-b border-slate-100 dark:border-white/5 transition-colors group"
               >
+                <ChevronRight className="w-4 h-4 text-brand-gold/50 group-hover:text-brand-gold group-hover:translate-x-1 transition-all" />
                 {link.name}
               </a>
             ))}
-            
-            <div className="pt-4 flex flex-col gap-3">
+
+            {/* Language Switcher in Drawer */}
+            <div className="pt-4 pb-2">
+              <p className="text-xs uppercase tracking-widest text-slate-400 dark:text-slate-500 font-semibold mb-3">Langue / اللغة</p>
+              <div className="flex items-center gap-2">
+                {languages.map((l) => (
+                  <button
+                    key={l.code}
+                    onClick={() => setLang(l.code)}
+                    className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg text-sm font-bold transition-all ${
+                      lang === l.code
+                        ? 'bg-brand-gold text-black shadow-gold-sm'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                    }`}
+                  >
+                    <span>{l.flag}</span>
+                    <span>{l.name}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* CTA Buttons */}
+            <div className="pt-2 flex flex-col gap-3">
               <a
                 href="#devis"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-center py-3 rounded-lg bg-gradient-gold text-brand-black font-bold text-base shadow-gold-sm"
+                className="w-full text-center py-3.5 rounded-xl bg-gradient-gold text-brand-black font-bold text-base shadow-gold-sm"
               >
                 {t.nav.quoteBtn}
               </a>
               <a
                 href={`tel:${COMPANY_INFO.phoneRaw}`}
-                className="w-full flex items-center justify-center gap-2 py-3 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold text-base border border-slate-700"
+                className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-semibold text-base border border-slate-200 dark:border-slate-700"
               >
                 <Phone className="w-5 h-5 text-brand-gold" />
                 {t.nav.callBtn} : {COMPANY_INFO.phone}
